@@ -7,11 +7,11 @@
 \setdefaultlanguage{russian}
 \setotherlanguage{english}
 \IfFontExistsTF{Times New Roman}{
-  \setmainfont{Times New Roman}
-  \newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]
+  \setmainfont{Times New Roman}[Ligatures=TeX]
+  \newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic,Ligatures=TeX]
 }{
-  \setmainfont{CMU Serif}
-  \newfontfamily\cyrillicfont{CMU Serif}[Script=Cyrillic]
+  \setmainfont{CMU Serif}[Ligatures=TeX]
+  \newfontfamily\cyrillicfont{CMU Serif}[Script=Cyrillic,Ligatures=TeX]
 }
 \IfFontExistsTF{Courier New}{
   \setmonofont{Courier New}
@@ -53,6 +53,23 @@
 \usepackage{float}
 \usepackage{graphicx}
 \graphicspath{{images/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{lscape}
+% Поворот альбомных страниц в PDF при сборке XeLaTeX.
+\BeforeBeginEnvironment{landscape}{\clearpage}
+\AtBeginEnvironment{landscape}{%
+  \AddToHook{shipout/background}[report-landscape]{%
+    \special{pdf: put @thispage << /Rotate 90 >>}}}
+\AfterEndEnvironment{landscape}{%
+  \RemoveFromHook{shipout/background}[report-landscape]}
+
+% Разделы расчётной записки и защита подзаголовков от отрыва от текста.
+\newcommand{\reportsection}[1]{\section{#1}}
+\newcommand{\reportsubsection}[1]{\subsection*{#1}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
 
 % Списки и исходный код.
 \usepackage{enumitem}

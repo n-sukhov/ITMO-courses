@@ -1,1 +1,886 @@
 % !TeX root = main.tex
+% Текст, формулы и данные перенесены из LaTeX-исходника variant39_latex.pdf.
+\begin{center}
+  {\large\bfseries Расчёт конструкции варианта 39\par}
+  \medskip
+  Балка, ферма и рама из трубы $20\times20\times2$ мм
+\end{center}
+\vspace{7pt}
+\begin{center}
+\resizebox{0.97\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \coordinate (A) at (0,0); \coordinate (B) at (14,0);
+  \coordinate (C) at (8.2634,0);
+  \draw[line width=.8pt] (A)--(B);
+  \draw (A)--++(-.18,-.32)--++(.36,0)--cycle;
+  \draw (B)--++(-.18,-.32)--++(.36,0)--cycle;
+  \draw (13.84,-.37) circle (.04);\draw (14.16,-.37) circle (.04);
+  \draw[->,line width=.8pt] ($(C)+(0,.85)$)--($(C)+(0,.05)$);
+  \node[above] at ($(C)+(0,.85)$) {$F=\pm3750$ Н};
+  \node[above] at (A) {$A$};\node[above] at (B) {$B$};
+  \draw[thin] (0,-.6)--(0,-1.3);\draw[thin] (14,-.6)--(14,-1.3);
+  \draw[thin] (8.2634,-.6)--(8.2634,-1.0);
+  \draw[<->] (0,-.85)--node[fill=white]{1210 мм}(8.2634,-.85);
+  \draw[<->] (8.2634,-.85)--node[fill=white]{840 мм}(14,-.85);
+  \draw[<->] (0,-1.2)--node[fill=white]{2050 мм}(14,-1.2);
+\end{tikzpicture}}
+\end{center}
+
+
+\reportsubsection{Принятое решение}
+
+Для самостоятельной 3D модели рекомендуется пространственная ферма высотой 500 мм и шириной 300 мм. Её стержневая модель даёт размах номинальных напряжений 30,05 МПа, перемещение точки силы с собственным весом 0,281 мм и оценочную массу 21,08 кг с узловым блоком и резервом на соединения.
+
+
+Из рассмотренных составных балок минимальная по числу труб при условном критерии FAT 50 содержит 15 труб в вертикальной стопке. Её масса основных труб 34,76 кг, размах 34,33 МПа. Рама без раскосов из одиночных труб не проходит принятую проверку прочности.
+
+
+{\small \textbf{Граница результата.} Это расчёт для выбора схемы и построения учебной модели. FAT 50 используется как условный критерий сравнения, а не как подтверждённая категория узлов. Местная прочность и усталость узлов, особенно коллектора силы, требуют отдельной проверки. Рабочая 3D модель и производственный чертёж не входят в этот комплект.\par}
+
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\reportsection{Исходные данные и допущения}
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.760002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.239998\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Данные задания} & \textbf{Значение} \\
+\midrule
+Источник & Задача 1.pdf, страница 5, строка 39 \\
+\addlinespace[3pt]
+Пролёт L & 2050 мм \\
+\addlinespace[3pt]
+Сила и её положение & F = 3750 Н; D = 840 мм от правой опоры \\
+\addlinespace[3pt]
+Плечо от левой опоры & a = L \(-\) D = 1210 мм \\
+\addlinespace[3pt]
+Нагрузка и препятствие & Цикл; препятствия нет \\
+\addlinespace[3pt]
+Сортамент & Только труба 20\(\times\)20\(\times\)2 мм \\
+\addlinespace[3pt]
+Дополнительное условие & Собственный вес; особенность --- усталость \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+В задании требуется выбрать балку среди балок, ферму среди ферм и сравнить их с рамой. Число циклов, частота, сталь, предельный прогиб и точные узлы опирания не заданы. Лекция 3 посвящена соединениям, но этих данных также не содержит.
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.760002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.239998\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Принято для расчёта} & \textbf{Пояснение} \\
+\midrule
+F(t) = \(\pm\)3750 Н & 3750 Н трактуется как амплитуда силы; цикл симметричный, квазистатический. Если это полный размах, переменные усилия вдвое меньше. \\
+\addlinespace[3pt]
+Сталь S235 как расчётная модель & fy = 235 МПа; E = 210000 МПа; \(\nu\) = 0,30; \(\rho\) = 7850 кг/м\textsuperscript{3}. Это выбор автора расчёта, не исходное условие и не установленная марка поставленной трубы. \\
+\addlinespace[3pt]
+Запас для статики 1,5 & \(\sigma\) \(\leq\) fy/1,5 = 156,67 МПа; для устойчивости используется \(\chi\)Afy/1,5. Коэффициент принят для учебного сравнения. \\
+\addlinespace[3pt]
+Усталость & Условно Nreq = 2\(\cdot\)10\textsuperscript{6} циклов; \(\gamma\)Ff = 1; \(\gamma\)Mf = 1,35; сравнение FAT 36, 50, 71. \\
+\addlinespace[3pt]
+Жёсткость & Ориентир f \(\leq\) L/400 = 5,125 мм, выбран автором; это не требование PDF. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+{\small Профиль идеализирован с острыми углами и номинальной толщиной. Радиусы, допуски, коррозия, сварочная деформация и динамическое усиление не включены. До окончательного выбора следует заменить A и I данными фактической трубы. Для физических узлов допускаются стандартные пальцы, гайки и шайбы; все основные элементы и предлагаемый коллектор выполнены из заданной трубы.\par}
+
+\reportsection{Сечение и внешние усилия}
+
+% Formula 1
+\[
+A=20^2-16^2=144\;\text{мм}^2
+\]
+
+% Formula 2
+\[
+I=\frac{20^4-16^4}{12}=7872\;\text{мм}^4,\qquad W=\frac{I}{10}=787{,}2\;\text{мм}^3
+\]
+
+% Formula 3
+\[
+i=\sqrt{\frac{I}{A}}=7{,}394\;\text{мм},\qquad \mu=\rho A=1{,}1304\;\text{кг/м}
+\]
+
+% Formula 4
+\[
+q=\mu g=11{,}0892\;\text{Н/м}=0{,}0110892\;\text{Н/мм},\qquad g=9{,}81\;\text{м/с}^2
+\]
+
+Ось x направлена от левой опоры к правой. Вертикальная сила вниз принимается положительной в формулах эпюр; растяжение стержня обозначается знаком плюс. Для балки A --- шарнир, B --- подвижный шарнир. Вертикальная реакция должна передаваться в обоих направлениях, поэтому свободно лежащие опоры при обращении силы непригодны.
+
+
+% Formula 5
+\[
+R_{A,F}=\frac{Fb}{L}=1536{,}585\;\text{Н},\qquad R_{B,F}=\frac{Fa}{L}=2213{,}415\;\text{Н}
+\]
+
+% Formula 6
+\[
+M_{F,\max}=\frac{Fab}{L}=1\,859\,268\;\text{Н}\cdot\text{мм}=1{,}85927\;\text{кН}\cdot\text{м}
+\]
+
+Для равномерного веса балки q\textsubscript{\(\Sigma\)}: R\textsubscript{A,G} = R\textsubscript{B,G} = q\textsubscript{\(\Sigma\)}L/2. Эпюра от внешней силы треугольная: на участке x \(\leq\) a поперечная сила равна R\textsubscript{A,F}, после точки a она равна \(-\)R\textsubscript{B,F}.
+
+
+% Formula 7
+\[
+V(x)=R_A-q_{\Sigma}x-FH(x-a)
+\]
+
+% Formula 8
+\[
+M(x)=R_Ax-\frac{q_{\Sigma}x^2}{2}-F\max(0,x-a)
+\]
+
+Для рассмотренных балок максимум момента остаётся в x = a. При силе вверх эпюра от F меняет знак, эпюра от собственного веса сохраняется. В проверках используются оба сочетания G+F и G\(-\)F, а не смена знака всего нагружения.
+
+
+\reportsubsection{Почему одиночная труба не подходит}
+
+% Formula 9
+\[
+\sigma_F=\frac{M_{F,\max}}{W}=2361{,}88\;\text{МПа}
+\]
+
+% Formula 10
+\[
+\sigma_{G+F}=2369{,}03\;\text{МПа},\qquad n_y=\frac{235}{2369{,}03}=0{,}099
+\]
+
+% Formula 11
+\[
+f_F(a)=\frac{Fa^2b^2}{3EIL}=381{,}05\;\text{мм}
+\]
+
+{\small Значение прогиба 381 мм является результатом линейной упругой формулы за пределом её физической применимости: сечение достигает текучести гораздо раньше. Оно показывает непригодность схемы, а не реальный прогиб разрушенной балки.\par}
+
+\reportsection{Сравнение вариантов балок}
+
+Рассматривается семейство балок из n одинаковых труб, уложенных вертикально вплотную и соединённых двумя непрерывными продольными швами по каждому контакту. Сечение имеет ширину 20 мм и высоту 20n мм. Полная совместная работа принципиальна: свободно сложенные трубы обладают существенно меньшей жёсткостью.
+
+
+% Formula 12
+\[
+A_n=144n,\qquad I_n=nI+\frac{A\cdot20^2\cdot n(n^2-1)}{12}
+\]
+
+% Formula 13
+\[
+\begin{gathered}I_n=(4800n^3+3072n)\;\text{мм}^4,\\W_n=(480n^2+307{,}2)\;\text{мм}^3.\end{gathered}
+\]
+
+% Formula 14
+\[
+q_n=nq,\qquad \sigma_{\max}=\frac{\dfrac{Fab}{L}+\dfrac{nqab}{2}}{W_n}
+\]
+
+% Formula 15
+\[
+\Delta\sigma=\frac{2Fab}{LW_n},\qquad \gamma_{Mf}\Delta\sigma\leq50\;\text{МПа}
+\]
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.420012\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.559985\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.979997\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.190003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.190003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.190003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.469996\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{n} & \textbf{h мм} & \textbf{m труб кг} & \textbf{\(\sigma\)max МПа} & \textbf{\(\Delta\)\(\sigma\) МПа} & \textbf{1,35\(\Delta\)\(\sigma\)} & \textbf{Критерии} \\
+\midrule
+1 & 20 & 2,32 & 2369,03 & 4723,75 & 6377,06 & Нет \\
+\addlinespace[3pt]
+2 & 40 & 4,63 & 839,86 & 1669,60 & 2253,96 & Нет \\
+\addlinespace[3pt]
+4 & 80 & 9,27 & 235,60 & 465,56 & 628,51 & Нет \\
+\addlinespace[3pt]
+5 & 100 & 11,59 & 153,36 & 302,14 & 407,89 & Нет \\
+\addlinespace[3pt]
+8 & 160 & 18,54 & 61,38 & 119,85 & 161,79 & Нет \\
+\addlinespace[3pt]
+14 & 280 & 32,44 & 20,53 & 39,40 & 53,19 & Нет \\
+\addlinespace[3pt]
+15 & 300 & 34,76 & 17,95 & 34,33 & 46,35 & Да \\
+\addlinespace[3pt]
+16 & 320 & 37,08 & 15,82 & 30,19 & 40,75 & Да \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+\textbf{Выбор среди балок.} В этом семействе I и W монотонно растут с n. Балка n=14 не проходит условную усталость, n=15 проходит, а добавление шестнадцатой трубы увеличивает массу. Поэтому n=15 минимально по массе в рассмотренном семействе при условном FAT 50 и принятых требованиях к статике и прогибу.
+
+
+При двух отдельных параллельных одиночных трубах без разнесения по высоте напряжение от силы около 1181 МПа: разделение нагрузки пополам само по себе задачу не решает. Составная балка 20\(\times\)300 мм работает за счёт высоты сечения и передачи продольного сдвига швами.
+
+
+{\small Усталостная категория фактических продольных швов, их окончаний и узлов ввода силы должна быть подтверждена по выбранной методике. Здесь FAT 50 --- общий условный порог для сравнения; он не присвоен конструкции.\par}
+
+\reportsection{Проверка составной балки из 15 труб}
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.760002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.239998\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Параметр} & \textbf{Значение} \\
+\midrule
+Сечение & 20\(\times\)300 мм; 15 труб \\
+\addlinespace[3pt]
+A / I / W & 2160 мм\textsuperscript{2} / 16 246 080 мм\textsuperscript{4} / 108 307,2 мм\textsuperscript{3} \\
+\addlinespace[3pt]
+Масса основных труб & 34,7598 кг; q15 = 0,166338 Н/мм \\
+\addlinespace[3pt]
+Реакции при G+F без массы узлов & 1707,08 Н и 2383,91 Н \\
+\addlinespace[3pt]
+Момент и напряжение в точке F & 1 943 801 Н\(\cdot\)мм; 17,947 МПа \\
+\addlinespace[3pt]
+Статический запас fy/\(\sigma\) & 13,09; требовалось не менее 1,5 \\
+\addlinespace[3pt]
+Прогиб в точке F с весом труб & 0,1954 мм; меньше 5,125 мм \\
+\addlinespace[3pt]
+Усталостный размах & 34,333 МПа; 1,35\(\Delta\)\(\sigma\) = 46,350 МПа \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+% Formula 16
+\[
+f_G(a)=\frac{q_{15}a(L^3-2La^2+a^3)}{24EI_{15}}=0{,}01078\;\text{мм}
+\]
+
+\reportsubsection{Совместная работа труб}
+
+Для сдвига между слоями используется поток T = VQ/I. В наиболее нагруженном контакте Q = 80640 мм\textsuperscript{3}, V = 2383,91 Н. Два продольных шва делят этот поток поровну. Для эскизной оценки приняты катет k = 2 мм и горло a\textsubscript{w} = 1,4 мм.
+
+
+% Formula 17
+\[
+T_{\max}=11{,}833\;\text{Н/мм},\qquad \tau_{w,\max}=\frac{T}{2a_w}=4{,}226\;\text{МПа}
+\]
+
+% Formula 18
+\[
+\Delta T=21{,}973\;\text{Н/мм},\qquad \Delta\tau_w=7{,}848\;\text{МПа}
+\]
+
+Четырнадцать контактов требуют 28 непрерывных швов длиной 2050 мм, суммарно 57,4 м. Идеальная масса угловых швов катетом 2 мм около 0,90 кг без усиления. С резервом 1 кг на крепёж и ввод силы ориентир общей массы балки 36,66 кг.
+
+
+{\small При добавлении 0,901 кг швов равномерно по пролёту и 1 кг узлов в точке силы получаем реакции 1715,52 и 2394,12 Н, \(\sigma\)max = 18,012 МПа и fC = 0,1962 мм. Размах от \(\pm\)F сохраняется. Местные узлы этими глобальными величинами не проверяются.\par}
+
+\reportsubsection{Предварительная устойчивость балки}
+
+Для ориентировочной оценки: I\textsubscript{z} = 15\(\cdot\)7872 = 118080 мм\textsuperscript{4}, G = 80769 МПа, J одной трубы \(\approx\)11664 мм\textsuperscript{4} по тонкостенной модели. При вилочных закреплениях концов, центральном приложении силы и C1=1, без положительного вклада депланации:
+
+
+% Formula 19
+\[
+M_{\mathrm{cr}}\approx\frac{\pi}{L}\sqrt{EI_zG\cdot15J}=28{,}69\;\text{кН}\cdot\text{м}
+\]
+
+{\small M/Mcr \(\approx\)0,068. Это ориентир, а не полный нормативный расчёт потери плоской формы изгиба. Реальные швы, закрепление от поворота, кручение и местная передача силы должны присутствовать в модели.\par}
+
+\reportsection{Плоская треугольная ферма}
+
+Первый вариант фермы: A(0;0), C(1210;0), B(2050;0), O(1210;\(-\)500) в плоскости xz. Стержни AC, CB, AO, BO, CO; нагрузка приложена в C. A --- шарнир, B --- подвижный шарнир. Соединения для расчёта считаются шарнирными, оси сходятся в узлах.
+
+
+% Formula 20
+\[
+h=500\;\text{мм},\qquad l_{AO}=\sqrt{1210^2+500^2}=1309{,}236\;\text{мм}
+\]
+
+% Formula 21
+\[
+l_{BO}=\sqrt{840^2+500^2}=977{,}548\;\text{мм}
+\]
+
+% Formula 22
+\[
+H=\frac{R_{A,F}a}{h}=\frac{Fab}{Lh}=3718{,}537\;\text{Н}
+\]
+
+% Formula 23
+\[
+N_{AC}=N_{CB}=-H,\qquad N_{CO}=-F
+\]
+
+% Formula 24
+\[
+N_{AO}=\frac{R_{A,F}l_{AO}}{h},\qquad N_{BO}=\frac{R_{B,F}l_{BO}}{h}
+\]
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.900003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.099997\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Стержень} & \textbf{l мм} & \textbf{NF Н} & \textbf{NG Н} & \textbf{\(\Delta\)\(\sigma\) МПа} \\
+\midrule
+AC & 1210,0 & -3718,5 & -29,3 & 51,65 \\
+\addlinespace[3pt]
+CB & 840,0 & -3718,5 & -29,3 & 51,65 \\
+\addlinespace[3pt]
+AO & 1309,2 & 4023,5 & 31,7 & 55,88 \\
+\addlinespace[3pt]
+BO & 977,5 & 4327,4 & 34,1 & 60,10 \\
+\addlinespace[3pt]
+CO & 500,0 & -3750,0 & -14,1 & 52,08 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Масса труб 5,47 кг. Для осевого расчёта половина веса каждого стержня приложена к каждому его концу. Это даёт усилия NG в таблице. Изгиб отдельного стержня от поперечной составляющей его веса рассматривается дополнительно, а не теряется при узловом приложении веса.
+
+
+% Formula 25
+\[
+f_{C,F}=\frac{\sum_iN_{i,F}^{\,2}l_i}{EAF}=0{,}6603\;\text{мм}
+\]
+
+Прогиб с весом 0,6653 мм. Длинный AO на обращении силы становится сжатым: N\textsubscript{cr} = 9518 Н; \(\chi\) = 0,2169; допустимая оценка \(\chi\)Afy/1,5 = 4894 Н, что больше сжимающего усилия около 3992 Н. Плоская схема требует реального бокового раскрепления; её трубная масса не включает пространственные связи.
+
+
+\textbf{Причина отказа от варианта.} Размах в BO равен 60,10 МПа. Требуемый условный FAT = 1,35\(\cdot\)60,10 = 81,14 МПа, выше всех трёх сравниваемых порогов 36, 50 и 71. Статической прочности трубы недостаточно для выбора при циклической работе.
+
+
+\reportsection{Пространственная ферма для 3D модели}
+
+Второй вариант объединяет две боковые треугольные системы общим узлом C и поперечными связями. Сила в C передаётся двумя наклонными стержнями CO\(-\) и CO+ непосредственно к нижним узлам. Отдельная слабая поперечная балка с сосредоточенной силой не нужна.
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.879993\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Узел} & \textbf{x мм} & \textbf{y мм} & \textbf{z мм} \\
+\midrule
+A- & 0 & -150 & 0 \\
+\addlinespace[3pt]
+A+ & 0 & 150 & 0 \\
+\addlinespace[3pt]
+B- & 2050 & -150 & 0 \\
+\addlinespace[3pt]
+B+ & 2050 & 150 & 0 \\
+\addlinespace[3pt]
+C & 1210 & 0 & 0 \\
+\addlinespace[3pt]
+O- & 1210 & -150 & -500 \\
+\addlinespace[3pt]
+O+ & 1210 & 150 & -500 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Пять пар стержней: A\(-\)C и A+C; CB\(-\) и CB+; A\(-\)O\(-\) и A+O+; B\(-\)O\(-\) и B+O+; CO\(-\) и CO+. Дополнительно: A\(-\)A+, B\(-\)B+, O\(-\)O+ и два верхних продольных стержня A\(-\)B\(-\), A+B+. Всего 15 стержней. Пересекающихся плановых X нет.
+
+
+\reportsubsection{Ограничения перемещений}
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.760002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.239998\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Узел} & \textbf{Зафиксированные перемещения} \\
+\midrule
+A\(-\) & Ux, Uy, Uz \\
+\addlinespace[3pt]
+A+ & Ux, Uz \\
+\addlinespace[3pt]
+B\(-\) и B+ & Uz; продольное скольжение допускается \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Каждая опора A и B в исходном рисунке реализуется поперечной опорной линией шириной 300 мм с двумя точками передачи вертикальной реакции. На линии A оба шарнира удерживают x и z, один дополнительно фиксирует y; на линии B обеспечивается продольное скольжение. Все вертикальные опорные связи двусторонние. Это явное конструктивное допущение о реализации двух исходных опор.
+
+
+Если преподаватель требует две одиночные точечные опоры, нужна иная схема опорных диафрагм и новый расчёт: четыре точки данной модели нельзя подменять двумя точками без проверки.
+
+
+Габарит осевого каркаса: 2050\(\times\)300\(\times\)500 мм. Предварительный узловой блок C имеет размеры 200\(\times\)60\(\times\)100 мм; без его проверки каркас не является готовым производственным изделием. Размерные проекции и схема блока находятся в отдельном файле эскизов.
+
+
+\reportsection{Аналитические усилия пространственной фермы}
+
+Из симметрии по y вертикальная часть нагрузки делится пополам. Обозначим \(p=150\) мм, \(h=500\) мм, \(\ell_c=\sqrt{p^2+h^2}=522{,}015\) мм. Растяжение положительно. Расчёт ниже относится только к F вниз.
+
+
+% Formula 26
+\[
+N_{CO\pm}=-\frac{F\ell_c}{2h}=-1957{,}557\;\text{Н}
+\]
+
+% Formula 27
+\[
+N_{O^-O^+}=\frac{Fp}{2h}=562{,}500\;\text{Н}
+\]
+
+% Formula 28
+\[
+N_{AO\pm}=\frac{Fb}{2L}\frac{\sqrt{a^2+h^2}}{h}=2011{,}754\;\text{Н}
+\]
+
+% Formula 29
+\[
+N_{BO\pm}=\frac{Fa}{2L}\frac{\sqrt{b^2+h^2}}{h}=2163{,}719\;\text{Н}
+\]
+
+Верхняя система один раз статически неопределима. Её перераспределение находится методом сил. Пусть \(Y\) --- усилие каждого внешнего верхнего стержня AB; \(H_0=Fab/(2Lh)=1859{,}268\) Н. Для веерных стержней \(\ell_a=\sqrt{a^2+p^2}=1219{,}262\) мм; \(\ell_b=\sqrt{b^2+p^2}=853{,}288\) мм; \(c_a=a/\ell_a\), \(c_b=b/\ell_b\), \(t_a=p/a\), \(t_b=p/b\).
+
+
+% Formula 30
+\[
+N_{AC}=-\frac{H_0+Y}{c_a},\qquad N_{CB}=-\frac{H_0+Y}{c_b}
+\]
+
+% Formula 31
+\[
+N_{AA}=(H_0+Y)t_a,\qquad N_{BB}=(H_0+Y)t_b
+\]
+
+При одинаковом EA у всех труб условие совместности \(\partial\)U/\(\partial\)Y=0 записывается через энергию верхних стержней. Усилия CO, AO, BO и OO от Y не зависят и при дифференцировании исчезают.
+
+
+% Formula 32
+\[
+\begin{aligned}2EAU={}&2N_{AC}^{\,2}\ell_a+2N_{CB}^{\,2}\ell_b+2Y^2L\\ &+300N_{AA}^{\,2}+300N_{BB}^{\,2}+\mathrm{const}.\end{aligned}
+\]
+
+% Formula 33
+\[
+K_0=\frac{\ell_a}{c_a^2}+\frac{\ell_b}{c_b^2}+150(t_a^2+t_b^2)=2125{,}585\;\text{мм}
+\]
+
+% Formula 34
+\[
+(H_0+Y)K_0+YL=0,\qquad Y=-\frac{H_0K_0}{K_0+L}=-946{,}462\;\text{Н}
+\]
+
+% Formula 35
+\[
+N_{AC\pm}=-919{,}793\;\text{Н},\qquad N_{CB\pm}=-927{,}246\;\text{Н}
+\]
+
+% Formula 36
+\[
+N_{AA}=113{,}158\;\text{Н},\qquad N_{BB}=163{,}001\;\text{Н}
+\]
+
+Эти формулы дают независимую аналитическую проверку численного решения всей 3D стержневой системы. При F вверх все приведённые NF меняют знак. Постоянные NG остаются прежними.
+
+
+\reportsection{Собственный вес и результаты фермы}
+
+Сумма осевых длин 15 стержней --- 14,763 м, масса труб 16,688 кг. Узловой блок содержит 15 отрезков по 200 мм: 3,391 кг. Ещё 1,00 кг принято резервом на швы, опорные детали и стандартный крепёж. Оценочная масса 21,079 кг; вес 206,785 Н.
+
+
+Для консервативного веса длины основных стержней взяты до оси C без вычета частей внутри коллектора. Вес коллектора приложен в C, резерв 1 кг --- поровну к четырём опорным узлам. Такое размещение резерва не моделирует реальные эксцентриситеты узлов.
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.960017\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.479989\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.140008\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.079985\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.140008\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.199992\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Группа} & \textbf{Кол.} & \textbf{NF Н} & \textbf{NG Н} & \textbf{\(\Delta\)\(\sigma\) МПа} & \textbf{\(\sigma\)* МПа} \\
+\midrule
+AC\(-\) & 2 & -919,8 & -23,7 & 12,77 & 9,17 \\
+\addlinespace[3pt]
+CB\(-\) & 2 & -927,2 & -23,9 & 12,88 & 7,89 \\
+\addlinespace[3pt]
+AO\(-\) & 2 & 2011,8 & 51,8 & 27,94 & 17,12 \\
+\addlinespace[3pt]
+BO\(-\) & 2 & 2163,7 & 55,7 & 30,05 & 16,86 \\
+\addlinespace[3pt]
+CO\(-\) & 2 & -1957,6 & -32,4 & 27,19 & 13,96 \\
+\addlinespace[3pt]
+AA & 1 & 113,2 & 2,9 & 1,57 & 0,96 \\
+\addlinespace[3pt]
+BB & 1 & 163,0 & 4,2 & 2,26 & 1,32 \\
+\addlinespace[3pt]
+OO & 1 & 562,5 & 9,3 & 7,81 & 4,13 \\
+\addlinespace[3pt]
+AB\(-\) & 2 & -946,5 & -24,4 & 13,15 & 14,14 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+{\small \(\sigma\)* = (|NF|+|NG|)/A + M\textsubscript{G,local}/W; M\textsubscript{G,local} = q\(\perp\)\(\ell\)\textsuperscript{2}/8. Это консервативная оценка первого порядка, включая изгиб стержней от веса; в ней не учтены эксцентриситеты узлов. Наибольшее \(\sigma\)* = 17,12 МПа, статический запас fy/\(\sigma\)* \(\approx\)13,73.\par}
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.760002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.239998\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Параметр} & \textbf{Значение} \\
+\midrule
+Вертикальная реакция A\(-\) и A+ & G: +49,275 Н; G+F: +817,568 Н; G\(-\)F: \(-\)719,017 Н \\
+\addlinespace[3pt]
+Вертикальная реакция B\(-\) и B+ & G: +54,117 Н; G+F: +1160,824 Н; G\(-\)F: \(-\)1052,590 Н \\
+\addlinespace[3pt]
+Перемещение C от F вниз & Ux = \(-\)0,03744; Uy = +0,00056; Uz = \(-\)0,27391 мм \\
+\addlinespace[3pt]
+Перемещение C от веса & Uz = \(-\)0,00672 мм \\
+\addlinespace[3pt]
+Итоговое |Uz| при G+F & 0,28062 мм < 5,125 мм \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+{\small Небольшое Uy возникает из односторонней боковой фиксации A\(-\). Суммы вертикальных реакций точно равны внешней силе и весу; свободные узловые невязки меньше 0,00000001 Н. NG является осреднённой осевой частью веса; изменение вдоль наклонной трубы не превышает 3 Н и здесь пренебрежимо.\par}
+
+\reportsection{Предварительная устойчивость фермы}
+
+Проверяются оба знака NF: стержень, растянутый при силе вниз, при силе вверх может потерять устойчивость. Эффективная длина предварительно принята равной осевой длине стержня, \(\mu\)=1; положительное влияние защемления концов не используется.
+
+
+% Formula 37
+\[
+N_{\mathrm{cr}}=\frac{\pi^2EI}{\ell^2},\qquad \bar\lambda=\sqrt{\frac{Af_y}{N_{\mathrm{cr}}}}
+\]
+
+% Formula 38
+\[
+\begin{gathered}\Phi=\frac12\left[1+\alpha(\bar\lambda-0{,}2)+\bar\lambda^2\right],\\\chi=\frac{1}{\Phi+\sqrt{\Phi^2-\bar\lambda^2}}\leq1.\end{gathered}
+\]
+
+% Formula 39
+\[
+\alpha=0{,}49,\qquad N_{b,0}=\chi Af_y,\qquad N_{b,\mathrm{allow}}=\frac{N_{b,0}}{1{,}5}
+\]
+
+Кривая c (α=0,49) используется как методическая модель для холодногнутой углеродистой трубы по EC3 первого поколения. Для горячедеформированной, нержавеющей или иной трубы выбор кривой следует пересмотреть [3].
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.840024\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.910011\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.049984\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.259990\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.700005\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.259990\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.979997\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Группа} & \textbf{\(\ell\) мм} & \textbf{Ncomp Н} & \textbf{Ncr Н} & \textbf{\(\chi\)} & \textbf{Nb,allow Н} & \textbf{η} \\
+\midrule
+AC- & 1219 & 943 & 10975 & 0,244 & 5513 & 0,171 \\
+\addlinespace[3pt]
+CB- & 853 & 951 & 22409 & 0,420 & 9480 & 0,100 \\
+\addlinespace[3pt]
+AO- & 1309 & 1960 & 9518 & 0,217 & 4894 & 0,400 \\
+\addlinespace[3pt]
+BO- & 978 & 2108 & 17074 & 0,346 & 7813 & 0,270 \\
+\addlinespace[3pt]
+CO- & 522 & 1990 & 59874 & 0,692 & 15621 & 0,127 \\
+\addlinespace[3pt]
+AB- & 2050 & 971 & 3882 & 0,098 & 2209 & 0,439 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Наиболее нагружен по устойчивости длинный AB: η\(\approx\)0,439. Добавление местного изгиба от собственного веса по грубой линейной оценке даёт η + M\textsubscript{G}/(W\(\cdot\)fy/1,5) \(\approx\)0,487 <1. Это предварительное сочетание, не полный нормативный критерий взаимодействия N и M.
+
+
+Для плоской стенки c/t \(\leq\)16/2=8. При fy=235 МПа это намного меньше ориентировочного предела компактной внутренней сжатой стенки 33. Местная потеря устойчивости неповреждённого сечения не ожидается определяющей; продавливание стенки, вырыв у отверстия и деформация в узле таким сравнением не проверяются.
+
+
+Дополнительно проверена геометрическая жёсткость идеальной пространственной стержневой системы с весом: множитель критической силы около 351 для направления вниз и 84,4 вверх. Это только общие узловые формы потери устойчивости. Один осевой элемент на стержень не воспроизводит его индивидуальную эйлерову форму; она проверена выше отдельно.
+
+
+\reportsection{Усталость при смене знака нагрузки}
+
+% Formula 40
+\[
+\sigma_{\max}=\sigma_G+\lvert\sigma_F\rvert,\qquad \sigma_{\min}=\sigma_G-\lvert\sigma_F\rvert
+\]
+
+% Formula 41
+\[
+\sigma_a=\lvert\sigma_F\rvert,\qquad \Delta\sigma=2\lvert\sigma_F\rvert
+\]
+
+В линейной модели постоянный вес меняет среднее напряжение, но не размах. Отношение полной \(\sigma\)min/\(\sigma\)max из-за веса обычно не равно \(-\)1, хотя внешний цикл силы симметричен. Для фермы \(\Delta\)\(\sigma\)=2|NF|/A; переменный изгиб от реального эксцентриситета добавляется отдельно.
+
+
+Сравнение выполнено для условного ресурса 2\(\cdot\)10\textsuperscript{6} циклов и трёх условных категорий нормальных напряжений \(\Delta\)\(\sigma\)C = 36, 50, 71 МПа. Условие: \(\gamma\)Ff\(\cdot\)\(\Delta\)\(\sigma\) \(\leq\) \(\Delta\)\(\sigma\)C/\(\gamma\)Mf, где \(\gamma\)Ff=1, \(\gamma\)Mf=1,35. Эти категории не назначены фактическим трубчатым узлам [4, 5].
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Условный FAT} & \textbf{Допустимый \(\Delta\)\(\sigma\) МПа} & \textbf{Ферма \(\Delta\)\(\sigma\)=30,05} \\
+\midrule
+36 & 26,67 & Не проходит \\
+\addlinespace[3pt]
+50 & 37,04 & Проходит номинально \\
+\addlinespace[3pt]
+71 & 52,59 & Проходит номинально \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.000000\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Схема} & \textbf{\(\Delta\)\(\sigma\) МПа} & \textbf{Требуемый FAT = 1,35\(\Delta\)\(\sigma\)} \\
+\midrule
+Балка 15 труб & 34,333 & 46,350 \\
+\addlinespace[3pt]
+Плоская ферма & 60,103 & 81,139 \\
+\addlinespace[3pt]
+Пространственная ферма & 30,052 & 40,570 \\
+\addlinespace[3pt]
+Рама без раскосов & 481,600 & 650,160 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+На наклонной ветви S--N с m=3: N = 2\(\cdot\)10\textsuperscript{6}[\(\Delta\)\(\sigma\)C/(1,35\(\Delta\)\(\sigma\))]\textsuperscript{3}. Для пространственной фермы и условного FAT 50 получается около 3,74\(\cdot\)10\textsuperscript{6} циклов, для плоской фермы --- 0,468\(\cdot\)10\textsuperscript{6}. Это условные оценки в выбранной ветви, а не прогноз ресурса фактического изделия. При размахах за коленом, спектре амплитуд или переменной частоте нужна полная S--N модель и суммирование повреждений.
+
+
+У сварных деталей выбранная FAT модель уже отражает остаточные напряжения; дополнительная произвольная поправка Goodman поверх неё не применяется. В узлах следует выбрать подходящую классифицированную деталь либо метод структурных напряжений hot spot. Запас по номинальному FAT 50 у фермы около 1,23; даже умеренный неучтённый переменный изгиб способен его израсходовать.
+
+
+{\small Методическая основа --- модели EC3 первого поколения, иллюстрированные JRC. EN 1993-1-9 обновлён в 2025 году [6]; соответствие актуальной полной нормативной процедуре этой запиской не заявляется.\par}
+
+\reportsection{Рама без раскосов}
+
+Для сравнения взяты две одинаковые жёсткие рамы Виренделя шириной между плоскостями 300 мм. Каждая состоит из верхнего и нижнего поясов на z=0 и z=\(-\)500 мм, шести стоек и пяти ячеек. Координаты x: 0, 400, 800, 1210, 1630, 2050 мм. На каждую раму подаётся F/2 в верхний узел x=1210. Это благоприятная идеализация жёсткого устройства распределения силы.
+
+
+Все элементы --- одна труба 20\(\times\)20\(\times\)2, узлы полностью жёсткие. В одной плоскости 12 узлов и 16 балочных элементов; у узла Ux, Uz и поворот. Нижний левый узел фиксирует Ux и Uz, нижний правый --- Uz. Сварные узлы и опорные детали не добавляют массы в эту уже непригодную оценку.
+
+
+\reportsubsection{Ручная оценка и расчёт перемещений}
+
+% Formula 42
+\[
+V\approx\frac{R_{B,F}}{2}=1106{,}71\;\text{Н},\qquad M\approx\frac{Vh}{4}=138338\;\text{Н}\cdot\text{мм}
+\]
+
+% Formula 43
+\[
+\sigma\approx\frac{M}{W}=175{,}73\;\text{МПа}
+\]
+
+Эта оценка предполагает условное равное распределение изгиба между элементами ячейки. Для точного распределения собрана линейная матрица рамы Эйлера--Бернулли с EA/\(\ell\), 12EI/\(\ell\)\textsuperscript{3}, 6EI/\(\ell\)\textsuperscript{2} и 4EI/\(\ell\). Собственный вес задан согласованными узловыми силами и моментами. Уравнение K\(\cdot\)u=P решено с указанными закреплениями; напряжение оценивается по N/A \(\pm\) M/W на концах каждого элемента.
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.760002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.239998\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Результат} & \textbf{Значение} \\
+\midrule
+Масса труб двух рам & 16,052 кг \\
+\addlinespace[3pt]
+Максимальное напряжение от F & 240,800 МПа \\
+\addlinespace[3pt]
+Максимум с собственным весом & 245,742 МПа \\
+\addlinespace[3pt]
+Прогиб от F / от веса & 9,897 / 0,209 мм \\
+\addlinespace[3pt]
+Суммарный прогиб & 10,106 мм > 5,125 мм \\
+\addlinespace[3pt]
+Размах от смены силы & 481,600 МПа \\
+\addlinespace[3pt]
+Вывод & Не проходит даже fy=235 МПа, а также запас 1,5 и условную усталость \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Точный максимум на 37\% выше ручной оценки 175,73 МПа. Причина --- фактическое распределение моментов в многопролётной жёсткой раме, асимметричное место силы и опирание. Здесь нет объёмных концентраторов, контактов и пластичности; приписывать им это расхождение неправильно. Реальный тонкостенный сварной узел потребует отдельной местной модели.
+
+
+\reportsection{Узлы и передача нагрузки}
+
+\reportsubsection{Узловой блок C}
+
+Оси четырёх верхних веерных труб и двух наклонных CO сходятся в C. Непосредственно сварить шесть неусечённых труб в этой точке нельзя: пара левых труб сближается под углом 14,13°, правых --- 20,25°. Предлагается коллектор 200\(\times\)60\(\times\)100 мм из 15 отрезков трубы длиной 200 мм, уложенных вдоль x в сетку 3 по y и 5 по z. Центры ячеек: y=\(-\)20, 0, +20; z=\(-\)40, \(-\)20, 0, +20, +40 мм.
+
+
+Трубы каркаса обрезаются по граням блока. На левой грани x=1110 мм оси верхних труб имеют y=\(\pm\)12,40 мм, на правой x=1310 мм --- y=\(\pm\)17,86 мм. CO выходят из нижней грани z=\(-\)50 мм в y=\(\pm\)15 мм. Таким образом зоны взаимного пересечения труб скрыты внутри коллектора. Присоединение к торцевым стенкам и открытым ячейкам требует проработки сварных кромок; блок не принят доказанно абсолютно жёстким по местной работе.
+
+
+\reportsubsection{Предварительный палец и сварка}
+
+Для 3D эскиза принят палец Ø16 мм по оси y через центр C, отверстие Ø16,5 мм. Внешняя вилка нагружающего устройства передаёт силу вверх и вниз. Её размеры и материал не заданы; это внешняя оснастка, а не добавленный листовой элемент каркаса.
+
+
+% Formula 44
+\[
+\tau_{\mathrm{pin}}=\frac{F}{2\cdot\pi d^2/4}=9{,}33\;\text{МПа}\quad\text{при двойном срезе}
+\]
+
+% Formula 45
+\[
+p_{\mathrm{bearing}}=\frac{F}{2td}=58{,}59\;\text{МПа},\qquad t=2\;\text{мм}
+\]
+
+Смятие рассчитано консервативно только по двум внешним стенкам, без зачёта внутренних стенок блока. Изгиб пальца, зазоры вилки, прочность материала пальца, нетто сечение, вырыв стенки и усталость отверстия этими двумя формулами не проверены. Отверстие близко к межъячеечным швам; Ø16 и Ø16,5 --- предварительные модельные размеры.
+
+
+Для типового примыкания стержня с |N|max\(\approx\)2220 Н: при катете k=2 мм, горле 1,4 мм и условной эффективной длине шва 60 мм получаем \(\tau\)\(\approx\)26,4 МПа. При выбранном учебном допускаемом 0,4fy/1,5=62,7 МПа номинальная статика проходит. Изгиб от эксцентриситета, геометрия каждой кромки, отрыв и усталостная категория шва остаются отдельными проверками.
+
+
+{\small Лекция 3, страницы 69--70, поддерживает проверки по N/A+M/W и F/(βk\(\Sigma\)l); страницы 59 и 65 объясняют роль остаточных напряжений и геометрии шва. Число 0,9\ldots{}1,0 на странице 69 относится к статическому допускаемому напряжению стыка и не заменяет предел усталости.\par}
+
+\reportsection{Построение модели в SolidWorks}
+
+1. Создать деталь или сборку в миллиметрах. Оси принять x вдоль пролёта, y поперёк, z вверх. В 3D эскизе задать семь узлов из раздела 6 и соединить их 15 линиями по таблице ниже. Применить квадратный профиль 20\(\times\)20\(\times\)2 мм. Реальные радиусы профиля задать по сортаменту и пересчитать A, I.
+
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.879993\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Стержни} & \textbf{Кол.} & \textbf{Осевые длины мм} & \textbf{Ориентир до грани блока C} \\
+\midrule
+A\(\pm\)C & 2 & 1219,262 & 1118,497 мм \\
+\addlinespace[3pt]
+CB\(\pm\) & 2 & 853,288 & 751,706 мм \\
+\addlinespace[3pt]
+A\(\pm\)O\(\pm\) & 2 & 1309,236 & До узловых осей \\
+\addlinespace[3pt]
+B\(\pm\)O\(\pm\) & 2 & 977,548 & До узловых осей \\
+\addlinespace[3pt]
+CO\(\pm\) & 2 & 522,015 & 469,814 мм \\
+\addlinespace[3pt]
+A\(-\)A+, B\(-\)B+, O\(-\)O+ & 3 & 300,000 & До узловых осей \\
+\addlinespace[3pt]
+A\(-\)B\(-\), A+B+ & 2 & 2050,000 & До узловых осей \\
+\addlinespace[3pt]
+Коллектор C & 15 & 200,000 & Сетка 3\(\times\)5; блок 200\(\times\)60\(\times\)100 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+2. Коллектор выполнить отдельным телом или подузлом из 15 отрезков; центр поставить в C. Обрезать примыкающие трубы по его граням. Остальные стыки обработать по реальным торцам соединяемых труб, оставляя доступ к сварке. Все приведённые длины являются геометрическими, а не окончательной ведомостью заготовок: торцевые подрезки, зазоры и припуски ещё не назначены.
+
+
+3. Добавить эскиз отверстия Ø16,5 по оси y через C и отдельный условный палец Ø16. Отобразить внешнюю двустороннюю вилку как интерфейс нагружения; её непроверенные детали не включать в утверждённую спецификацию.
+
+
+4. Показать поперечные опорные линии A и B и четыре шарнира с удержанием при отрыве. На B продольное скольжение обязательно: простая фиксация всех точек по всем осям изменит схему и усилия.
+
+
+5. Для первого контрольного расчёта использовать осевую стержневую схему с осевыми длинами до C и связями раздела 6. Рассчитать F вниз, F вверх и отдельный вес. Ожидать |NBO|=2163,72 Н, |NCO|=1957,56 Н, Uz,C,F\(\approx\)\(-\)0,274 мм. Затем заменить центральную зону фактическим коллектором, использовать оболочки стенок 2 мм, реальные швы и распределённый контакт вилки/пальца.
+
+
+6. В местной модели сравнить номинальные напряжения в стержнях, узловые структурные напряжения и перемещения. Изменение результатов после детализации связано с конечным размером коллектора, жёсткостью узлов, местным изгибом, отверстиями и контактами. Проверить сходимость сетки по этим величинам; единичный пик в остром углу не считать установленным пределом усталости.
+
+
+Файлы \texttt{data/nodes.csv} и \texttt{data/members.csv} содержат координаты, связи, осевые длины, NF, NG и размахи. Они помогают воспроизвести каркас, но не являются файлом SolidWorks и не заменяют 3D модель.
+
+
+\reportsection{Сопоставление и выбор}
+
+\begin{center}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.740004\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.720003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.899994\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.899994\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.720003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.020001\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Схема} & \textbf{m труб кг} & \textbf{\(\sigma\)max МПа} & \textbf{\(\Delta\)\(\sigma\) МПа} & \textbf{fC мм} & \textbf{Результат} \\
+\midrule
+Балка 1 труба & 2,32 & 2369 & 4723,8 & >381 & Нет \\
+\addlinespace[3pt]
+Балка 4 трубы & 9,27 & 235,6 & 465,6 & 9,53 & Нет \\
+\addlinespace[3pt]
+Балка 14 труб & 32,44 & 20,53 & 39,40 & 0,239 & Нет FAT 50 \\
+\addlinespace[3pt]
+Балка 15 труб & 34,76 & 17,95 & 34,33 & 0,195 & Условно \\
+\addlinespace[3pt]
+Плоская ферма & 5,47 & 31,73 & 60,10 & 0,665 & Нет FAT 50 \\
+\addlinespace[3pt]
+Пространственная ферма & 16,69 & 17,12 & 30,05 & 0,281 & Условно \\
+\addlinespace[3pt]
+Две рамы Виренделя & 16,05 & 245,74 & 481,60 & 10,106 & Нет \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+{\small В таблице масса только основных труб; для пространственной фермы дополнительно посчитаны коллектор 3,39 кг и резерв 1 кг, всего 21,08 кг. Для составной балки с оценкой швов и резервом 1 кг получается около 36,66 кг. Плоская ферма не включает боковое раскрепление; рама уже не проходит при минимальном учёте веса. Для ферм \(\sigma\)max содержит оценку местного изгиба от веса; местные напряжения узлов в таблицу не входят.\par}
+
+\textbf{Балка.} Среди рассмотренного семейства оптимальна по минимальной трубной массе балка из 15 слоёв при условном FAT 50. Полная совместная работа и 57,4 м швов являются обязательными условиями этого результата.
+
+
+\textbf{Ферма.} Среди двух рассчитанных вариантов пространственная ферма предпочтительна: плоская не выполняет условную усталость и требует бокового раскрепления. Оптимизация всех возможных высот и топологий не выполнялась. Высота 500 мм выбрана для уменьшения усилий при умеренных размерах.
+
+
+\textbf{Общий выбор.} Для дальнейшей учебной модели рекомендуется пространственная ферма. По основной схеме она легче подходящей балки, обеспечивает малый прогиб и большой запас по статике и предварительной устойчивости. Рама без раскосов нерациональна при таком тонком профиле и цикле \(\pm\)3750 Н.
+
+
+\textbf{Что ещё определяет окончательный результат.} Указанный выбор остаётся условным до проверки коллектора, пальца, опор, реальных швов и категории усталости. Номинальное требование к детали фермы --- FAT не ниже 40,57 МПа при выбранном Nreq и коэффициенте; это требование нельзя автоматически переносить на шестистержневой узел C. При требовании FAT 36 обе условно подходящие схемы следует переработать.
+
+
+\reportsection{Проверяемость расчёта и источники}
+
+Пространственная схема рассчитана двумя независимыми способами: равновесие узлов и метод сил для верхней системы; затем линейная 3D матрица осевых элементов. Для элемента с единичным вектором t и длиной \(\ell\) используется k=(EA/\(\ell\))[t\(\cdot\)t\textsuperscript{T}, \(-\)t\(\cdot\)t\textsuperscript{T}; \(-\)t\(\cdot\)t\textsuperscript{T}, t\(\cdot\)t\textsuperscript{T}]. После сборки решается Kff\(\cdot\)uf=Pf. Усилие N=(EA/\(\ell\))t\(\cdot\)(uj\(-\)ui). Аналитические NF и численные результаты совпадают в пределах округления.
+
+
+Прогиб от F отдельно проверяется энергией: fC=\(\Sigma\)(NF\textsuperscript{2}\(\ell\))/(EAF)=0,273907 мм. Вес распределяется по половине на концы стержня, дополнительно оценивается q\(\perp\)\(\ell\)\textsuperscript{2}/8. Проверены суммы реакций и равновесие свободных узлов. Рамная модель использует согласованную нагрузку веса; её балочные матрицы и закрепления описаны в разделе 11.
+
+
+В наборе нет выполненного объёмного расчёта SolidWorks, контактной модели, испытаний и подтверждённой долговечности. Предварительная проверка позволяет обоснованно выбрать схему и построить учебную 3D модель; перечисленные местные проверки составляют следующий этап.
+
+\clearpage
+\appendix
+\begin{landscape}
+\section{Размерные эскизы и эпюры}
+В приложении приведены три листа графической части. Исходный PDF
+в папке \texttt{images} содержит векторные листы А3 в полном размере.
+В этой записке они уменьшены до ширины страницы.
+\begin{center}
+\includegraphics[page=1,trim=0 52bp 0 0,clip,width=\linewidth,height=.76\textwidth,keepaspectratio]{variant39_sketches.pdf}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[page=2,trim=0 52bp 0 0,clip,width=\linewidth,height=.94\textwidth,keepaspectratio]{variant39_sketches.pdf}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[page=3,trim=0 52bp 0 0,clip,width=\linewidth,height=.94\textwidth,keepaspectratio]{variant39_sketches.pdf}
+\end{center}
+\end{landscape}
