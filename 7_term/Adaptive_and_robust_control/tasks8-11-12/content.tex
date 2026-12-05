@@ -1,0 +1,146 @@
+\section*{Задание №8}
+
+\[
+\ddot y-(\theta_1+\theta_2)\dot y+(\theta_1\theta_2+5)y
+=6\dot u+(20-6\theta_2)u
+\]
+\[
+K_M(s)=K(s)=s+1,\qquad
+\dot y_M=-y_M+g,\qquad g=\sin t+2,\qquad
+\varepsilon=y_M-y
+\]
+\[
+\dot v_1=-v_1+u,\qquad \dot v_2=-v_2+y,\qquad
+\omega=\begin{pmatrix}v_1&v_2&y\end{pmatrix}^{\mathsf T}
+\]
+\[
+y=\frac{1}{s+1}[\psi^{\mathsf T}\omega+6u],\qquad
+\psi=\begin{pmatrix}
+14-6\theta_2\\
+-(\theta_1+1)(\theta_2+1)-5\\
+\theta_1+\theta_2+2
+\end{pmatrix}
+\]
+
+\[
+\tilde\psi=\psi-\hat\psi,\qquad
+\dot\varepsilon=-\varepsilon-\tilde\psi^{\mathsf T}\omega,
+\qquad
+V=\frac{\varepsilon^2}{2}
++\frac{\tilde\psi^{\mathsf T}\tilde\psi}{2\gamma},
+\qquad \dot V=-\varepsilon^2
+\]
+
+\[
+\boxed{
+u=\frac{g-\hat\psi^{\mathsf T}\omega}{6},\qquad
+\dot{\hat\psi}=-\gamma\omega\varepsilon,\qquad \gamma>0
+}
+\]
+
+\clearpage
+\section*{Задание №11}
+
+\[
+F(x)=-\sin(x_1+x_2^2)-x_2^2,\qquad
+q(x)=x_1-5x_2+F(x),\qquad \dot x_2=q(x)+u+f.
+\]
+\[
+f=\cos\theta t,\qquad \ddot f+\theta^2f=0,\qquad
+K_f(s)=s^2+k_{f1}s+k_{f0},\qquad k_{f0},k_{f1}>0.
+\]
+С учётом известной $q(x)$:
+\[
+A_{0f}=\begin{pmatrix}0&1\\-k_{f0}&-k_{f1}\end{pmatrix},\qquad
+b_{0f}=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+\hat\xi_f=\eta+b_{0f}x_2,
+\]
+\[
+\dot\eta=A_{0f}\eta+A_{0f}b_{0f}x_2-b_{0f}\bigl(q(x)+u\bigr).
+\]
+\[
+\dot{\hat\xi}_f=A_{0f}\hat\xi_f+b_{0f}f,\qquad
+f=\rho\hat\xi_{f1}+k_{f1}\hat\xi_{f2},\qquad
+\rho=k_{f0}-\theta^2.
+\]
+Фильтрация и статическая модель ошибки, как в работах:
+\[
+\dot\varphi=-\lambda\varphi+\hat\xi_{f1},\qquad
+\dot v=-\lambda v+\hat\xi_{f2},\qquad \lambda>0,
+\]
+\[
+z=\hat\xi_{f2}-\lambda v+k_{f0}\varphi=\rho\varphi,\qquad
+\varepsilon_f=z-\hat\rho\varphi.
+\]
+\[
+\boxed{
+\dot{\hat\rho}=\gamma_f\varphi\varepsilon_f,\qquad
+\hat f=\hat\rho\hat\xi_{f1}+k_{f1}\hat\xi_{f2},\qquad \gamma_f>0.
+}
+\]
+\[
+\int_t^{t+T}\varphi^2(\tau)\,d\tau\ge\mu>0
+\quad\Longrightarrow\quad
+\hat\rho\to\rho,\qquad f-\hat f\to0.
+\]
+Сохраняя $F(x)$:
+\[
+A_{\text{ж}}=\begin{pmatrix}0&1\\-a_0&-a_1\end{pmatrix},\qquad
+K=\begin{pmatrix}1+a_0&a_1-5\end{pmatrix},\qquad a_0,a_1>0,
+\]
+\[
+\boxed{u=-Kx-\hat f},\qquad
+\dot x_2=-a_0x_1-a_1x_2+F(x)+\underbrace{f-\hat f}_{\longrightarrow\,0}.
+\]
+
+\clearpage
+\section*{Задание №12}
+
+\[
+g=\sin(3\theta t)\cos(\theta t)
+=\frac12\bigl(\sin(4\theta t)+\sin(2\theta t)\bigr),\qquad
+g^{(4)}+20\theta^2\ddot g+64\theta^4g=0.
+\]
+\[
+K_g(s)=s^4+k_{g3}s^3+k_{g2}s^2+k_{g1}s+k_{g0}
+\quad\text{--- гурвицев полином},
+\]
+\[
+A_{0g}=\begin{pmatrix}
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1\\
+-k_{g0}&-k_{g1}&-k_{g2}&-k_{g3}
+\end{pmatrix},\qquad
+b_{0g}=\begin{pmatrix}0\\0\\0\\1\end{pmatrix},\qquad
+\dot\xi_g=A_{0g}\xi_g+b_{0g}g.
+\]
+\[
+g=\theta_g^{\mathsf T}\xi_g,\qquad
+\theta_g^{\mathsf T}
+=\begin{pmatrix}k_{g0}-64\theta^4&k_{g1}&k_{g2}-20\theta^2&k_{g3}\end{pmatrix}.
+\]
+\[
+u=\frac17\left[-\cos(x_1^4)+\sin(x_2^2)
+-(1+a_0)x_1+(1-a_1)x_2+u_a\right],\qquad a_0,a_1>0.
+\]
+\[
+\dot x=A_Mx+bu_a,\qquad
+A_M=\begin{pmatrix}0&1\\-a_0&-a_1\end{pmatrix},\qquad
+b=\begin{pmatrix}0\\1\end{pmatrix},\qquad C=\begin{pmatrix}3&0\end{pmatrix}.
+\]
+
+\[
+W(s)=C(sI-A_M)^{-1}b=\frac{3}{s^2+a_1s+a_0},\qquad
+\zeta_g=W(s)[\xi_g],\qquad \varepsilon=g-3x_1,
+\]
+\[
+\boxed{
+u_a=\hat\psi_g^{\mathsf T}\xi_g,\qquad
+\hat\varepsilon=\varepsilon-\hat\psi_g^{\mathsf T}\zeta_g+W(s)[u_a],\qquad
+\dot{\hat\psi}_g=\gamma_g\zeta_g\hat\varepsilon,\quad \gamma_g>0.
+}
+\]
+\[
+\lim_{t\to\infty}(g-y)=0.
+\]
